@@ -1,18 +1,41 @@
-# Heart-disease-prediction
+# Heart Disease Prediction Using Machine Learning
 
-If you use this project as support to your research consider citing:
+If you use this repository or build upon this project in your research, please cite the following publication:
 
 `Zdrojewski, K. (2024). Analiza i porównanie wybranych algorytmów klasyfikacji w kontekście przewidywania chorób serca. Przegląd Teleinformatyczny, 12. DOI: 10.5604/01.3001.0055.2028.`
 
 ### Background
 
-The goal of the project is to present selected classification algorithms that represent supervised machine learning for heart disease prediction. Classification is one of the most common tasks in machine learning. It involves assigning objects to specific classes or categories based on their features or attributes. In this case, we assign patients to the class "HeartDisease", which is a discrete variable that takes two values: TURE and FALSE. 
+The objective of this project is to investigate and compare selected supervised machine-learning classification algorithms for predicting the presence of heart disease.
 
-The classification algorithms used in the project are: K-Nearest Neighbors (KNN), Support Vector Machines (SVM), decision trees, and Random forest.
+Classification is a supervised learning task in which observations are assigned to predefined categories based on their features. In this project, the objective is binary classification: predicting whether a patient has heart disease based on selected clinical attributes.
+
+The target variable, `heartDisease`, takes two categorical values:
+- `TRUE` – presence of heart disease;
+- `FALSE` – absence of heart disease.
+
+The project examines the following algorithms:
+
+- K-Nearest Neighbors (KNN);
+- Support Vector Machines (SVM);
+- Decision Trees;
+- Random Forest.
+
+Each algorithm is implemented in a separate R script.
+
+## Dataset
+
+The repository includes the `heart.csv` dataset, based on the Cleveland subset of the UCI Heart Disease dataset.
+
+The dataset contains clinical attributes such as age, sex, chest pain type, resting blood pressure, cholesterol level, maximum heart rate, exercise-induced angina, and other diagnostic indicators.
+
+Original dataset source:
+
+[UCI Machine Learning Repository – Heart Disease](https://archive.ics.uci.edu/dataset/45/heart+disease)
 
 ### Results
 
-By using parameter tuning of the generated machine learning models and cross-validation, it is possible to achieve a prediction accuracy of approximately 73-84% on the test set.
+The experiments produced the following classification results on the respective test sets:
 
 | Algorithm      | Accuracy | Balanced Accuracy | Sensitivity | Specificity |
 |----------------|----------|-------------------|-------------|-------------|
@@ -23,6 +46,17 @@ By using parameter tuning of the generated machine learning models and cross-val
 
 <img src="https://github.com/user-attachments/assets/3f6397d4-0022-4de8-8831-afc3238c9f75" >
 
-### Further notices
+The reported accuracy values range from approximately 73.33% to 84.00%.
 
-The project presents the following approach: removing missing values and normalizing the data before splitting the set into training and test. In order to search for a more accurate model, it would be necessary to first divide the set into training and test, then handle the missing values, for example, through imuputation (using the mean or mode). It is permissible to remove columns that contribute nothing and contain about 60%+ missing data. In a further step, rescaling of variables should be performed on the training sample, and then with identical parameters applied to the test sample. 
+SVM achieved the highest accuracy, whereas KNN achieved the highest sensitivity and balanced accuracy among the evaluated models.
+
+These results should be interpreted in the context of the experimental setup and its methodological limitations, described below.
+
+## Methodological Limitations and Future Improvements
+
+The current implementation involves several data-preprocessing and model-evaluation limitations that should be considered when interpreting the results.
+First, observations containing missing values in selected attributes are removed before model training. This complete-case approach reduces the number of available observations and may affect the representativeness of the dataset.
+Second, min-max normalization is currently performed before splitting the dataset into training and test sets. This means that information from the test set contributes to the calculation of scaling parameters. A more appropriate approach would be to fit the preprocessing transformations exclusively on the training data and then apply the same transformations to the validation and test sets.
+Furthermore, the individual classification scripts use different random seeds and therefore different training and test partitions. This limits the comparability of the reported performance metrics.
+The KNN implementation also evaluates different values of the parameter k using test-set accuracy. Hyperparameter selection should instead be performed using cross-validation or a separate validation set, leaving the test set exclusively for final model evaluation.
+For a more robust comparison, future experiments should employ a common stratified data split, consistent preprocessing procedures, and cross-validation-based hyperparameter optimization. Imputation methods, such as mean or mode imputation, could also be investigated as an alternative to removing incomplete observations.
